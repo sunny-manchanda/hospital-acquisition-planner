@@ -1,0 +1,44 @@
+test_evidence_search_no_paid_call (test_app.HandlerTests.test_evidence_search_no_paid_call) ... ok
+test_foreign_host_rejected (test_app.HandlerTests.test_foreign_host_rejected) ... ok
+test_foreign_origin_rejected (test_app.HandlerTests.test_foreign_origin_rejected) ... ok
+test_html_in_rationale_remains_data (test_app.HandlerTests.test_html_in_rationale_remains_data) ... ok
+test_live_without_key_rejected (test_app.HandlerTests.test_live_without_key_rejected) ... ok
+test_missing_session_token_rejected (test_app.HandlerTests.test_missing_session_token_rejected) ... ok
+test_review_persists_without_resolution (test_app.HandlerTests.test_review_persists_without_resolution) ... ok
+test_review_requires_rationale (test_app.HandlerTests.test_review_requires_rationale) ... ok
+test_state_never_returns_key (test_app.HandlerTests.test_state_never_returns_key) ... ok
+test_accepting_issue_does_not_resolve (test_engine.CaseTests.test_accepting_issue_does_not_resolve) ... ok
+test_all_eight_workstreams (test_engine.CaseTests.test_all_eight_workstreams) ... ok
+test_csv_formula_escaped (test_engine.CaseTests.test_csv_formula_escaped) ... ok
+test_day_one_date (test_engine.CaseTests.test_day_one_date) ... ok
+test_delay_reduces_benefit (test_engine.CaseTests.test_delay_reduces_benefit) ... ok
+test_dependency_cycle_rejected (test_engine.CaseTests.test_dependency_cycle_rejected) ... ok
+test_economics_hand_calculation (test_engine.CaseTests.test_economics_hand_calculation) ... ok
+test_empty_query_no_sources (test_engine.CaseTests.test_empty_query_no_sources) ... ok
+test_every_reference_citation_exists (test_engine.CaseTests.test_every_reference_citation_exists) ... ok
+test_fifteen_documents (test_engine.CaseTests.test_fifteen_documents) ... ok
+test_negative_day_date (test_engine.CaseTests.test_negative_day_date) ... ok
+test_never_asserts_legal_clearance (test_engine.CaseTests.test_never_asserts_legal_clearance) ... ok
+test_payroll_retrieval (test_engine.CaseTests.test_payroll_retrieval) ... ok
+test_scenario_rejects_invalid_input (test_engine.CaseTests.test_scenario_rejects_invalid_input) ... ok
+test_synthetic_marker_in_all_docs (test_engine.CaseTests.test_synthetic_marker_in_all_docs) ... ok
+test_unique_section_ids (test_engine.CaseTests.test_unique_section_ids) ... ok
+test_unknown_dependency_rejected (test_engine.CaseTests.test_unknown_dependency_rejected) ... ok
+test_unrelated_query_no_sources (test_engine.CaseTests.test_unrelated_query_no_sources) ... ok
+test_zero_benefit_keeps_costs (test_engine.CaseTests.test_zero_benefit_keeps_costs) ... ok
+test_budget_blocks_before_request (test_engine.GenerationTests.test_budget_blocks_before_request) ... ok
+test_concurrent_reservations_stay_within_budget (test_engine.GenerationTests.test_concurrent_reservations_stay_within_budget) ... ok
+test_empty_context_does_not_charge (test_engine.GenerationTests.test_empty_context_does_not_charge) ... ok
+test_fabricated_quote_rejected (test_engine.GenerationTests.test_fabricated_quote_rejected) ... ok
+test_ledger_persists (test_engine.GenerationTests.test_ledger_persists) ... ok
+test_missing_key_does_not_charge (test_engine.GenerationTests.test_missing_key_does_not_charge) ... ok
+test_network_failure_retains_reservation_no_retry (test_engine.GenerationTests.test_network_failure_retains_reservation_no_retry) ... ok
+test_successful_mock_transport_and_usage (test_engine.GenerationTests.test_successful_mock_transport_and_usage) ... ok
+test_uncited_positive_answer_rejected (test_engine.GenerationTests.test_uncited_positive_answer_rejected) ... ok
+test_unknown_source_rejected (test_engine.GenerationTests.test_unknown_source_rejected) ... ok
+test_unsupported_can_abstain (test_engine.GenerationTests.test_unsupported_can_abstain) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.467s
+
+OK
