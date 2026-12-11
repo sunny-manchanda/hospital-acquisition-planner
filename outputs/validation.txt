@@ -39,6 +39,6 @@ test_unknown_source_rejected (test_engine.GenerationTests.test_unknown_source_re
 test_unsupported_can_abstain (test_engine.GenerationTests.test_unsupported_can_abstain) ... ok
 
 ----------------------------------------------------------------------
-Ran 39 tests in 0.467s
+Ran 39 tests in 0.485s
 
 OK

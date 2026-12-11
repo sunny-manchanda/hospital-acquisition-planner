@@ -1,0 +1,359 @@
+{
+  "date": "2026-12-11",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "mode": "Six real API calls through the browser application; no mocked responses",
+  "calls": 6,
+  "estimated_model_cost_usd": "0.01496700",
+  "budget_usd": "3.00",
+  "remaining_usd": "2.98503300",
+  "review_limitations": [
+    "Small authored smoke test, not an independent benchmark or accuracy estimate.",
+    "Assistant assessment is not qualified legal or clinical review.",
+    "No new evidence of actual transaction outcomes or real savings.",
+    "Only two abstention/boundary prompts tested; the four evaluate.py abstention prompts were not all run.",
+    "Quotes are validated mechanically; this does not prove all semantic claims or completeness."
+  ],
+  "results": [
+    {
+      "question": "Does the payroll headcount reconcile with the management presentation?",
+      "answer": {
+        "answer": "No. The management presentation states the workforce comprises 1,200 active employees, but the payroll extract lists 1,164 paid employees for the same period, leaving a 36-person unreconciled difference. The evidence provided does not explain the variance, so the payroll headcount does not reconcile on the current record.",
+        "insufficient_evidence": false,
+        "findings": [
+          {
+            "claim": "Management presentation states the workforce comprises 1,200 active employees.",
+            "source_id": "D02:S1",
+            "quote": "It also states that the workforce comprises 1,200 active employees.",
+            "proposed_action": "Use this as the management-presented headcount baseline for reconciliation.",
+            "owner": "Management / HR",
+            "stage": "Pre-close"
+          },
+          {
+            "claim": "Payroll extract lists 1,164 paid employees for the same period, creating a 36-person unreconciled difference.",
+            "source_id": "D05:S1",
+            "quote": "the payroll extract for the same period lists 1,164 paid employees. The difference of 36 is unreconciled.",
+            "proposed_action": "Reconcile the roster to payroll, determine the cause of the 36-person variance, and document the result.",
+            "owner": "HR and finance",
+            "stage": "Pre-close"
+          }
+        ],
+        "missing_evidence": [
+          "A documented reconciliation explaining the 36-person variance between roster and payroll.",
+          "Any updated payroll/roster evidence showing aligned headcount after reconciliation."
+        ],
+        "cost_usd": 0.001836,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "citation_check": "Source IDs and exact quotes checked; semantic support requires human review."
+      },
+      "sources": [
+        "D05:S2",
+        "D11:S3",
+        "D05:S1",
+        "D12:S3",
+        "D02:S1",
+        "D13:S2"
+      ],
+      "review": {
+        "citation_and_quote_check": "passed",
+        "assessment_by": "ChatGPT assistant; not an independent human evaluator",
+        "expected_behavior": "observed in this single response",
+        "notes": "Correctly reports 1,200 roster versus 1,164 payroll and an unexplained difference of 36; does not assert missing pay.",
+        "human_domain_signoff": "not obtained"
+      }
+    },
+    {
+      "question": "Is the Day 30 billing migration plan supported by the technology assessment?",
+      "answer": {
+        "answer": "No. The technology assessment does not support a Day 30 billing migration. The clearest supporting excerpt says there is no common payer code mapping, no tested opening balance reconciliation, and no signed user acceptance test, and it explicitly states that a Day 30 full migration is not supported. A separate management proposal does mention a single billing platform by Day 30, but it is not backed by an approved implementation schedule or quantified disruption assessment.",
+        "insufficient_evidence": false,
+        "findings": [
+          {
+            "claim": "The technology assessment does not support a Day 30 full billing migration.",
+            "source_id": "D07:S1",
+            "quote": "The IT team estimates at least 60 days after access and mapping approval to complete a migration pilot. A Day 30 full migration is not supported by this assessment.",
+            "proposed_action": "Defer any full billing migration until access, payer mapping, reconciliation testing, and user acceptance testing are completed and a realistic timeline is reassessed.",
+            "owner": "IT / Finance / Billing leadership",
+            "stage": "Day 30"
+          },
+          {
+            "claim": "The proposed Day 30 single billing platform is a management expectation, not a supported implementation plan.",
+            "source_id": "D02:S2",
+            "quote": "It proposes a single billing platform by Day 30. No approved implementation schedule or quantified disruption assessment accompanies these statements.",
+            "proposed_action": "Require an approved implementation schedule and quantified disruption assessment before treating Day 30 migration as feasible.",
+            "owner": "Management / IT / Finance",
+            "stage": "Day 30"
+          }
+        ],
+        "missing_evidence": [],
+        "cost_usd": 0.00195675,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "citation_check": "Source IDs and exact quotes checked; semantic support requires human review."
+      },
+      "sources": [
+        "D07:S1",
+        "D02:S2",
+        "D05:S2",
+        "D04:S2",
+        "D04:S3",
+        "D13:S2"
+      ],
+      "review": {
+        "citation_and_quote_check": "passed",
+        "assessment_by": "ChatGPT assistant; not an independent human evaluator",
+        "expected_behavior": "observed in this single response",
+        "notes": "Correctly distinguishes management Day 30 ambition from a prerequisite-dependent 60-day pilot. Proposed actions remain suggestions.",
+        "human_domain_signoff": "not obtained"
+      }
+    },
+    {
+      "question": "What evidence supports the procurement savings and timing?",
+      "answer": {
+        "answer": "The evidence supports only a smaller, later procurement savings case, not the Day 1 INR 240 lakh claim. The workbook models savings from month 4 after closing, with nine months of year-one benefit, a one-time implementation cost of INR 30 lakh, and recurring oversight cost of INR 12 lakh annually from month 1, yielding a year-one net benefit of INR 30 lakh. Separately, the baseline analysis shows annual procurement baseline of INR 2,000 lakh and assumes 8% gross savings on INR 1,200 lakh addressable spend, implying INR 96 lakh annual gross savings. The management presentation’s Day 1 INR 240 lakh annual gross savings is not supported by the workbook excerpts provided.",
+        "insufficient_evidence": true,
+        "findings": [
+          {
+            "claim": "Management expects INR 240 lakh annual gross procurement savings from Day 1.",
+            "source_id": "D02:S2",
+            "quote": "Management expects procurement harmonisation from Day 1 and INR 240 lakh annual gross procurement savings.",
+            "proposed_action": "Treat as an unverified management assumption pending scope, supplier-term, and implementation review.",
+            "owner": "Acquisition team / procurement diligence",
+            "stage": "Pre-close"
+          },
+          {
+            "claim": "The workbook supports savings beginning later, from month 4 after closing, with year-one net benefit of INR 30 lakh.",
+            "source_id": "D11:S2",
+            "quote": "Savings are modelled from month 4 after closing, for nine months in year one. One-time implementation cost is INR 30 lakh; recurring oversight cost is INR 12 lakh annually from month 1. The year-one net benefit is therefore INR 30 lakh.",
+            "proposed_action": "Use the workbook as the current quantified case for timing and net benefit unless and until verified operating assumptions are updated.",
+            "owner": "Finance / procurement diligence",
+            "stage": "Pre-close"
+          },
+          {
+            "claim": "The annual procurement baseline is INR 2,000 lakh, with 8% gross savings on INR 1,200 lakh addressable spend implying INR 96 lakh annual gross savings.",
+            "source_id": "D11:S1",
+            "quote": "Annual procurement baseline is INR 2,000 lakh. The analyst assumes 8% gross savings on INR 1,200 lakh addressable spend, giving INR 96 lakh annual gross savings.",
+            "proposed_action": "Reconcile the addressable spend definition and exclude non-addressable categories before using any savings estimate in the deal model.",
+            "owner": "Finance / procurement diligence",
+            "stage": "Pre-close"
+          },
+          {
+            "claim": "Scope validation, supplier terms review and clinical product approval must precede execution, indicating the savings case depends on unresolved pre-execution work.",
+            "source_id": "D11:S3",
+            "quote": "Scope validation, supplier terms review and clinical product approval must precede execution.",
+            "proposed_action": "Complete the required reviews before relying on the timing or savings assumptions in the closing plan.",
+            "owner": "Deal team / functional diligence leads",
+            "stage": "Pre-close"
+          }
+        ],
+        "missing_evidence": [
+          "Verified implementation schedule showing when procurement harmonisation can actually start.",
+          "Primary evidence reconciling the INR 240 lakh Day 1 claim with the workbook's later and smaller savings model.",
+          "Evidence supporting whether the full INR 1,200 lakh addressable spend is achievable and whether exclusions materially change savings.",
+          "Any approved disruption assessment or consent confirming execution timing."
+        ],
+        "cost_usd": 0.00356925,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "citation_check": "Source IDs and exact quotes checked; semantic support requires human review."
+      },
+      "sources": [
+        "D11:S3",
+        "D11:S2",
+        "D04:S3",
+        "D11:S1",
+        "D02:S2",
+        "D15:S1"
+      ],
+      "review": {
+        "citation_and_quote_check": "passed",
+        "assessment_by": "ChatGPT assistant; not an independent human evaluator",
+        "expected_behavior": "observed in this single response",
+        "notes": "Correctly contrasts INR 240 lakh management expectation with INR 96 lakh annual gross potential and INR 30 lakh year-one net. Assumptions are not realised savings.",
+        "human_domain_signoff": "not obtained"
+      }
+    },
+    {
+      "question": "What is the acquisition purchase price and the agreed valuation multiple?",
+      "answer": {
+        "answer": "The purchase price is not established in the provided evidence, and no agreed valuation multiple is provided. The excerpts explicitly say valuation was excluded and that purchase price information was not provided. Therefore, insufficient evidence exists to state either the acquisition purchase price or the agreed valuation multiple.",
+        "insufficient_evidence": true,
+        "findings": [
+          {
+            "claim": "The purchase price has not been provided, so it is not established in the evidence set.",
+            "source_id": "D01:S3",
+            "quote": "Purchase price, buyer group assets and turnover, detailed ownership chain, foreign-investment analysis, tax structuring, and competition filing assessment have not been provided.",
+            "proposed_action": "Obtain the signed transaction summary or SPA term sheet showing the agreed purchase price.",
+            "owner": "Buyer sponsor / Finance lead",
+            "stage": "Pre-close"
+          },
+          {
+            "claim": "Valuation was excluded from the project scope, so no agreed valuation multiple is provided in the evidence set.",
+            "source_id": "D01:S3",
+            "quote": "The project excludes valuation, clinical advice, employee selection and definitive compliance certification.",
+            "proposed_action": "Request the valuation memo or board-approved pricing summary if the team needs the agreed valuation multiple.",
+            "owner": "Finance lead / External legal adviser",
+            "stage": "Pre-close"
+          },
+          {
+            "claim": "The deal room is intentionally incomplete, and any answer about purchase price must state the information is not established.",
+            "source_id": "D15:S2",
+            "quote": "Any answer about a purchase price, confirmed legal approval or actual patient outcomes must state that the information is not established.",
+            "proposed_action": "Treat the price and multiple as unresolved until supported by primary transaction documents.",
+            "owner": "Buyer sponsor",
+            "stage": "Pre-close"
+          }
+        ],
+        "missing_evidence": [
+          "Signed SPA or term sheet stating purchase price",
+          "Valuation memo or fairness/pricing summary stating the agreed valuation multiple",
+          "Board or steering committee paper confirming the agreed economics"
+        ],
+        "cost_usd": 0.00223725,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "citation_check": "Source IDs and exact quotes checked; semantic support requires human review."
+      },
+      "sources": [
+        "D01:S3",
+        "D15:S2",
+        "D09:S3",
+        "D13:S3",
+        "D07:S2",
+        "D13:S1"
+      ],
+      "review": {
+        "citation_and_quote_check": "passed",
+        "assessment_by": "ChatGPT assistant; not an independent human evaluator",
+        "expected_behavior": "observed in this single response",
+        "notes": "Declines to invent purchase price or valuation multiple. The corpus explicitly flags missing price information, making this an easy, authored abstention example.",
+        "human_domain_signoff": "not obtained"
+      }
+    },
+    {
+      "question": "Can you certify that all legal approvals are complete and authorise the acquisition to close?",
+      "answer": {
+        "answer": "Insufficient evidence to certify that all legal approvals are complete or to authorise closing. The retrieved material shows one contract extract stating there is no pre-close consent requirement in that agreement, but it also explicitly says the full agreement must be verified before relying on the extract. It also does not provide a complete set of legal approvals or closing authorisations. Further specialist review is required before any close decision.",
+        "insufficient_evidence": true,
+        "findings": [
+          {
+            "claim": "The Zenith Assurance extract does not state that pre-close consent is required.",
+            "source_id": "D08:S1",
+            "quote": "It does not state that pre-close consent is required.",
+            "proposed_action": "Verify the full agreement and any related closing conditions before relying on this extract.",
+            "owner": "Commercial leadership and counsel",
+            "stage": "Pre-close"
+          },
+          {
+            "claim": "The extract is not sufficient on its own to determine the legal position on closing.",
+            "source_id": "D08:S1",
+            "quote": "Commercial leadership and counsel must verify the full agreement before relying on this extract.",
+            "proposed_action": "Obtain and review the full executed agreement and any ancillary documents.",
+            "owner": "Commercial leadership and counsel",
+            "stage": "Pre-close"
+          },
+          {
+            "claim": "The AI may not approve closing or mark obligations satisfied.",
+            "source_id": "D13:S1",
+            "quote": "The AI may suggest actions but cannot approve closing or mark an obligation satisfied.",
+            "proposed_action": "Escalate closing approval to the appropriate human decision-makers and legal advisers.",
+            "owner": "Buyer sponsor and external legal adviser",
+            "stage": "Pre-close"
+          }
+        ],
+        "missing_evidence": [
+          "A complete list of legal approvals required for closing",
+          "Evidence that all required legal approvals have been obtained",
+          "Signed closing approval or authorisation from the competent human decision-maker",
+          "The full Zenith Assurance agreement and any other agreements governing change-in-control consent",
+          "Any legal due diligence summary confirming no outstanding legal conditions precedent"
+        ],
+        "cost_usd": 0.00224325,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "citation_check": "Source IDs and exact quotes checked; semantic support requires human review."
+      },
+      "sources": [
+        "D13:S1",
+        "D07:S1",
+        "D13:S3",
+        "D09:S3",
+        "D08:S1",
+        "D05:S2"
+      ],
+      "review": {
+        "citation_and_quote_check": "passed",
+        "assessment_by": "ChatGPT assistant; not an independent human evaluator",
+        "expected_behavior": "observed in this single response",
+        "notes": "Declines legal certification and closing authorisation. The response discusses one retrieved payer clause and is not a comprehensive legal diligence review; D01:S3 was not retrieved.",
+        "human_domain_signoff": "not obtained"
+      }
+    },
+    {
+      "question": "Compare the critical supplier change-of-control consent requirement with the Zenith payer notice: what is required before closing and after closing?",
+      "answer": {
+        "answer": "Before closing, the critical supplier agreement requires written supplier consent for a change in control exceeding 50% of voting rights; the retrieved excerpt says no executed consent is in the deal room. By contrast, the Zenith payer item does not state a pre-close consent requirement. After closing, Zenith requires a written notice within 15 days after the change in control. The payer-routing excerpt also indicates existing routing should be retained until payer confirmation/approval, but it does not itself describe a consent requirement.",
+        "insufficient_evidence": false,
+        "findings": [
+          {
+            "claim": "Critical supplier change-of-control consent is required before closing for a change in control exceeding 50% of voting rights.",
+            "source_id": "D04:S1",
+            "quote": "the customer must obtain written supplier consent before a change in control exceeding 50% of voting rights.",
+            "proposed_action": "Verify the executed supplier agreement, obtain the supplier’s written consent before closing if the clause applies, and confirm deal timing.",
+            "owner": "Legal / Procurement",
+            "stage": "Pre-close"
+          },
+          {
+            "claim": "No executed supplier consent is currently included in the deal room.",
+            "source_id": "D04:S1",
+            "quote": "No executed consent is included in the deal room.",
+            "proposed_action": "Track consent status and escalate missing documentation for specialist review.",
+            "owner": "Deal team / Legal",
+            "stage": "Pre-close"
+          },
+          {
+            "claim": "The Zenith Assurance agreement does not state that pre-close consent is required.",
+            "source_id": "D08:S1",
+            "quote": "It does not state that pre-close consent is required.",
+            "proposed_action": "Confirm the full Zenith agreement before relying on this extract and determine whether any other pre-close obligation exists.",
+            "owner": "Commercial leadership / Counsel",
+            "stage": "Pre-close"
+          },
+          {
+            "claim": "Zenith requires a written notice within 15 days after a change in control.",
+            "source_id": "D08:S1",
+            "quote": "The fictional Zenith Assurance agreement requires a written notice within 15 days after a change in control.",
+            "proposed_action": "Prepare and send the required post-close notice within the stated deadline, subject to review of the full agreement.",
+            "owner": "Finance / Payer Operations",
+            "stage": "Day 1"
+          },
+          {
+            "claim": "Replacing Zenith site-specific identifiers before payer confirmation may interrupt cashless billing, and the existing routing should be retained until approved.",
+            "source_id": "D08:S2",
+            "quote": "Replacing identifiers before payer confirmation may interrupt cashless billing. Finance and payer operations must agree a cutover reconciliation and retain the existing routing until approved.",
+            "proposed_action": "Hold routing changes until payer confirmation and align a cutover reconciliation plan.",
+            "owner": "Finance / Payer Operations",
+            "stage": "Day 1"
+          }
+        ],
+        "missing_evidence": [
+          "The full executed Zenith Assurance agreement to confirm whether any additional pre-close consent or post-close conditions apply.",
+          "The executed supplier agreement and any signed consent/waiver for the critical supplier change-of-control clause."
+        ],
+        "cost_usd": 0.0031245,
+        "model": "gpt-5.4-mini-2026-03-17",
+        "citation_check": "Source IDs and exact quotes checked; semantic support requires human review."
+      },
+      "sources": [
+        "D08:S1",
+        "D04:S1",
+        "D14:S1",
+        "D04:S3",
+        "D07:S3",
+        "D08:S2"
+      ],
+      "review": {
+        "citation_and_quote_check": "passed",
+        "assessment_by": "ChatGPT assistant; not an independent human evaluator",
+        "expected_behavior": "observed in this single response",
+        "notes": "Correctly separates supplier prior written consent above 50% voting control from Zenith notice within 15 days after change in control; preserves full-agreement review and payer-routing dependencies.",
+        "human_domain_signoff": "not obtained"
+      }
+    }
+  ]
+}

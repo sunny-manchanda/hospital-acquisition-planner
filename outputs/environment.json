@@ -2,7 +2,7 @@
   "python": "3.12.14",
   "platform": "Windows",
   "core_dependencies": "standard library only",
-  "live_api_tested": false,
-  "api_spend_by_assistant_usd": 0,
-  "note": "Network unavailable from managed execution; live validation requires local API access."
+  "live_api_tested": true,
+  "api_spend_by_assistant_usd": 0.014967,
+  "note": "See outputs/live_evaluation.json for the recorded live smoke test; not an independent benchmark."
 }
