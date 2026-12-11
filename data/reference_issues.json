@@ -1,0 +1,426 @@
+[
+  {
+    "id": "I01",
+    "domain": "Legal / regulatory",
+    "severity": "Critical",
+    "stage": "Pre-close",
+    "title": "Nashik registration evidence gap",
+    "evidence": [
+      "D02:S1",
+      "D03:S1"
+    ],
+    "impact": "Management assurance is not substantiated by the supplied certificate inventory.",
+    "owner": "Legal lead",
+    "action": "Obtain current certificate and local applicability/ownership-change advice.",
+    "stakeholders": "Patients; site leadership; local authority",
+    "due_day": -14,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I02",
+    "domain": "Legal / regulatory",
+    "severity": "High",
+    "stage": "Pre-close",
+    "title": "Pune CT-02 permission evidence gap",
+    "evidence": [
+      "D02:S1",
+      "D03:S2"
+    ],
+    "impact": "Imaging permission assertion cannot be verified from the supplied index.",
+    "owner": "Regulatory lead",
+    "action": "Obtain equipment-specific record and specialist review.",
+    "stakeholders": "Clinical director; radiology staff; patients",
+    "due_day": -14,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I03",
+    "domain": "Procurement",
+    "severity": "Critical",
+    "stage": "Pre-close",
+    "title": "Critical supplier consent unresolved",
+    "evidence": [
+      "D04:S1",
+      "D04:S3"
+    ],
+    "impact": "Synthetic consent clause and critical stock dependency need coordinated review.",
+    "owner": "Procurement lead",
+    "action": "Confirm clause with counsel and obtain consent or viable continuity arrangement.",
+    "stakeholders": "Supplier; pharmacy; clinical teams; legal",
+    "due_day": -7,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I04",
+    "domain": "Workforce",
+    "severity": "Critical",
+    "stage": "Day 1",
+    "title": "Payroll headcount mismatch",
+    "evidence": [
+      "D02:S1",
+      "D05:S1"
+    ],
+    "impact": "36-person difference is unexplained; it does not prove missing pay.",
+    "owner": "HR lead",
+    "action": "Reconcile populations with finance and test first payroll.",
+    "stakeholders": "Employees; HR; payroll vendor; finance",
+    "due_day": 1,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I05",
+    "domain": "Workforce",
+    "severity": "High",
+    "stage": "Day 1",
+    "title": "Payroll vendor expiry",
+    "evidence": [
+      "D05:S2"
+    ],
+    "impact": "Contract ends Day 28; continuity arrangements are not evidenced.",
+    "owner": "HR lead",
+    "action": "Agree bridge service or tested replacement before expiry.",
+    "stakeholders": "Employees; vendor; IT; finance",
+    "due_day": 1,
+    "dependencies": [
+      "I04"
+    ],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I06",
+    "domain": "Clinical operations",
+    "severity": "Critical",
+    "stage": "Day 1",
+    "title": "Consultant coverage at risk",
+    "evidence": [
+      "D06:S1",
+      "D06:S2"
+    ],
+    "impact": "Three expiring agreements support material cardiac activity; backup is unsigned.",
+    "owner": "Clinical director",
+    "action": "Confirm retention approach and approve contingency coverage.",
+    "stakeholders": "Consultants; nurses; patients; HR",
+    "due_day": 1,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I07",
+    "domain": "IT / data",
+    "severity": "High",
+    "stage": "Day 30",
+    "title": "Billing migration timeline conflict",
+    "evidence": [
+      "D02:S2",
+      "D07:S1"
+    ],
+    "impact": "Day 30 ambition conflicts with a 60-day prerequisite-dependent pilot estimate.",
+    "owner": "IT lead",
+    "action": "Rebaseline migration after mapping, testing and finance/payer acceptance.",
+    "stakeholders": "Billing staff; payers; patients; finance",
+    "due_day": 30,
+    "dependencies": [
+      "I08",
+      "I09",
+      "I19"
+    ],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I08",
+    "domain": "IT / data",
+    "severity": "Critical",
+    "stage": "Pre-close",
+    "title": "Cross-border information plan unassessed",
+    "evidence": [
+      "D07:S2"
+    ],
+    "impact": "Shared reporting proposal lacks an approved data-flow and legal assessment.",
+    "owner": "Data protection lead",
+    "action": "Keep data local pending specialist review; agree permitted categories and safeguards.",
+    "stakeholders": "Patients; IT; counsel; buyer reporting team",
+    "due_day": -7,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I09",
+    "domain": "Commercial / payers",
+    "severity": "High",
+    "stage": "Day 1",
+    "title": "Payer notice and identifier continuity",
+    "evidence": [
+      "D08:S1",
+      "D08:S2"
+    ],
+    "impact": "Post-close notice and provider identifier continuity require distinct actions.",
+    "owner": "Commercial lead",
+    "action": "Prepare notice for delivery by Day 15; preserve approved claim routing.",
+    "stakeholders": "Insurer; patients; billing; finance",
+    "due_day": 1,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I10",
+    "domain": "Finance / tax",
+    "severity": "High",
+    "stage": "Pre-close",
+    "title": "Receivables quality unresolved",
+    "evidence": [
+      "D09:S1"
+    ],
+    "impact": "INR 9 crore of INR 42 crore is aged over 180 days; recoverability not assessed.",
+    "owner": "Finance lead",
+    "action": "Reconcile ledger and payer schedules; request adviser adjustment analysis.",
+    "stakeholders": "Buyer finance; target finance; payers",
+    "due_day": -14,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I11",
+    "domain": "Finance / tax",
+    "severity": "High",
+    "stage": "Pre-close",
+    "title": "Tax exposure schedule absent",
+    "evidence": [
+      "D09:S2"
+    ],
+    "impact": "Indexed returns alone do not establish tax exposure or compliance.",
+    "owner": "Tax adviser",
+    "action": "Prepare open-assessments and contingent-liabilities schedule.",
+    "stakeholders": "Buyer; seller; tax adviser",
+    "due_day": -14,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I12",
+    "domain": "Finance / tax",
+    "severity": "Critical",
+    "stage": "Day 1",
+    "title": "Banking and payroll authority incomplete",
+    "evidence": [
+      "D09:S3"
+    ],
+    "impact": "Payment continuity for the first payroll is not signed off.",
+    "owner": "Finance lead",
+    "action": "Validate authorities, funds availability and dual-approval continuity.",
+    "stakeholders": "Employees; banks; finance; target CEO",
+    "due_day": 1,
+    "dependencies": [
+      "I04"
+    ],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I13",
+    "domain": "Procurement",
+    "severity": "High",
+    "stage": "Day 30",
+    "title": "Savings expectation mismatch",
+    "evidence": [
+      "D02:S2",
+      "D11:S1",
+      "D11:S2"
+    ],
+    "impact": "Management Day 1 INR 240 lakh claim differs from delayed INR 96 lakh opportunity.",
+    "owner": "Procurement lead",
+    "action": "Reconcile scope, validate prices and approve staged savings baseline.",
+    "stakeholders": "CFO; suppliers; clinical product committee",
+    "due_day": 30,
+    "dependencies": [
+      "I03"
+    ],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I14",
+    "domain": "Clinical operations",
+    "severity": "High",
+    "stage": "Day 1",
+    "title": "Quality closure evidence incomplete",
+    "evidence": [
+      "D10:S1"
+    ],
+    "impact": "Open documentary closure does not prove clinical harm; governance review is needed.",
+    "owner": "Quality lead",
+    "action": "Review action evidence and agree continuity rehearsal.",
+    "stakeholders": "Patients; clinical team; quality committee",
+    "due_day": 1,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I15",
+    "domain": "Workforce",
+    "severity": "Medium",
+    "stage": "Day 1",
+    "title": "Employee communication ownership absent",
+    "evidence": [
+      "D05:S3",
+      "D12:S1"
+    ],
+    "impact": "Uncertainty may affect retention and trust during transition.",
+    "owner": "HR lead",
+    "action": "Approve briefings, representative engagement and question escalation.",
+    "stakeholders": "All employees; representatives; site managers",
+    "due_day": 1,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I16",
+    "domain": "Governance",
+    "severity": "Critical",
+    "stage": "Pre-close",
+    "title": "Transaction applicability assessments missing",
+    "evidence": [
+      "D01:S3"
+    ],
+    "impact": "Ownership and financial data are insufficient for foreign-investment, competition and tax conclusions.",
+    "owner": "Deal counsel",
+    "action": "Commission transaction-specific assessments; log required approvals and conditions.",
+    "stakeholders": "Buyer board; seller; advisers; authorities",
+    "due_day": -21,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I17",
+    "domain": "Legal / regulatory",
+    "severity": "High",
+    "stage": "Day 1",
+    "title": "Waste authorisation renewal evidence",
+    "evidence": [
+      "D03:S2"
+    ],
+    "impact": "Recorded expiry is Day 15; renewal completion is not evidenced.",
+    "owner": "Facilities lead",
+    "action": "Obtain current authorisation and renewal evidence with specialist review.",
+    "stakeholders": "Waste contractor; staff; local community",
+    "due_day": 1,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I18",
+    "domain": "Legal / regulatory",
+    "severity": "Critical",
+    "stage": "Pre-close",
+    "title": "Nashik landlord consent absent",
+    "evidence": [
+      "D14:S1"
+    ],
+    "impact": "The synthetic lease calls for prior consent; continued premises access is material.",
+    "owner": "Legal lead",
+    "action": "Verify executed lease and obtain consent or adviser-approved resolution.",
+    "stakeholders": "Landlord; site staff; patients; buyer",
+    "due_day": -7,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I19",
+    "domain": "IT / data",
+    "severity": "High",
+    "stage": "Day 1",
+    "title": "Restore and recovery evidence missing",
+    "evidence": [
+      "D07:S3"
+    ],
+    "impact": "Two sites lack recovery-test evidence for operational continuity.",
+    "owner": "IT lead",
+    "action": "Rehearse restoration and clinical downtime procedures.",
+    "stakeholders": "Clinical teams; IT; patients",
+    "due_day": 1,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I20",
+    "domain": "Governance",
+    "severity": "Medium",
+    "stage": "Day 100",
+    "title": "Integration benefit assurance unapproved",
+    "evidence": [
+      "D13:S2",
+      "D13:S3"
+    ],
+    "impact": "Programme completion does not demonstrate realised benefit or closing readiness.",
+    "owner": "Integration lead",
+    "action": "Approve baselines, benefit owners and Day 100 evidence review.",
+    "stakeholders": "Steering committee; site teams; investors",
+    "due_day": 100,
+    "dependencies": [
+      "I07",
+      "I13",
+      "I15"
+    ],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  },
+  {
+    "id": "I21",
+    "domain": "Legal / regulatory",
+    "severity": "Critical",
+    "stage": "Pre-close",
+    "title": "Nashik fire-safety evidence incomplete",
+    "evidence": [
+      "D14:S2"
+    ],
+    "impact": "An appointment does not evidence current approval; specialist verification is required.",
+    "owner": "Facilities lead",
+    "action": "Obtain current documentation and resolve findings with appropriate specialists.",
+    "stakeholders": "Patients; workforce; local authority",
+    "due_day": -14,
+    "dependencies": [],
+    "review_status": "Pending",
+    "resolution": "Open",
+    "provenance": "Expert-authored synthetic reference finding"
+  }
+]
