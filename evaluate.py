@@ -32,7 +32,7 @@ def run():
     for qid,q,expected in CASES:
         hits=r.search(q,k=6);ids=[x['id'] for x in hits];found=[x for x in expected if x in ids]
         rows.append(dict(id=qid,question=q,expected=expected,retrieved=ids,recall_at_6=len(found)/len(expected),all_expected_found=set(expected)<=set(ids)))
-    result={'benchmark':'Small authored development set; corpus and cases were created together. No production/generalisation claim.','answerable_cases':len(rows),'macro_recall_at_6':sum(r['recall_at_6'] for r in rows)/len(rows),'all_evidence_cases':sum(r['all_expected_found'] for r in rows),'results':rows,'unanswerable_cases_for_live_review':UNANSWERABLE,'live_generation_evaluated':False,'live_generation_note':'API key/network access required. Retrieval and mocked transport tests do not validate model generation.'}
+    result={'benchmark':'Small authored development set; corpus and cases were created together. No production/generalisation claim.','answerable_cases':len(rows),'macro_recall_at_6':sum(r['recall_at_6'] for r in rows)/len(rows),'all_evidence_cases':sum(r['all_expected_found'] for r in rows),'results':rows,'unanswerable_cases_for_live_review':UNANSWERABLE,'live_generation_evaluated':False,'live_generation_note':'This script evaluates retrieval only and makes no model calls. A separate recorded live smoke test, when available, is in outputs/live_evaluation.json; it does not evaluate every question here.'}
     (ROOT/'outputs'/'retrieval_evaluation.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     print(json.dumps({k:v for k,v in result.items() if k not in ('results','unanswerable_cases_for_live_review')},indent=2))
     for row in rows:

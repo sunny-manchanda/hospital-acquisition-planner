@@ -48,7 +48,7 @@ python evaluate.py
 - **39 unit/handler tests passed** in the recorded local run. [Test log](outputs/validation.txt).
 - **15/16 retrieval questions** returned every expected section in the top six; macro recall@6 **93.75%**. [Full results, including the miss](outputs/retrieval_evaluation.json).
 - This is a small authored development set, not an independent benchmark. Recall is not answer accuracy.
-- **Live OpenAI generation has not yet been validated in this environment.** Managed network access was unavailable and no API key was supplied to the assistant. Mocked transport tests are not live model tests. Four abstention questions are included for live review.
+- **Six live API smoke tests completed on 11 December 2026**, with citation/quote checks and assistant review. Total recorded model cost: **USD 0.014967**. This is not an independent accuracy benchmark or human domain sign-off. [Live results and limitations](docs/LIVE_VALIDATION.md).
 - Source and quotation checks do not establish semantic correctness. The human reviewer must evaluate completeness, contradictions and legal applicability.
 - The 21 reference issues were authored with the corpus; they are not claimed as automatically discovered by AI.
 - The local app is a prototype, not a production data room, legal opinion or transaction approval system. The API budget covers this installation under documented prices, not your entire account.

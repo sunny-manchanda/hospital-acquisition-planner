@@ -10,13 +10,17 @@ from xml.sax.saxutils import escape
 from engine import ROOT,load_chunks,plan_rows,readiness,economics
 from evaluate import run
 
+def live_summary():
+    path=ROOT/'outputs'/'live_evaluation.json'
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
+
 def main():
     out=ROOT/'outputs';out.mkdir(exist_ok=True)
     evaluation=run();issues=json.loads((ROOT/'data'/'reference_issues.json').read_text())
     result=subprocess.run([sys.executable,'-m','unittest','discover','-s','tests','-v'],cwd=ROOT,capture_output=True,text=True)
     (out/'validation.txt').write_text(result.stdout+result.stderr,encoding='utf-8')
     if result.returncode:raise SystemExit('Tests failed. See outputs/validation.txt.')
-    (out/'environment.json').write_text(json.dumps({'python':platform.python_version(),'platform':platform.system(),'core_dependencies':'standard library only','live_api_tested':False,'api_spend_by_assistant_usd':0,'note':'Network unavailable from managed execution; live validation requires local API access.'},indent=2),encoding='utf-8')
+    (out/'environment.json').write_text(json.dumps({'python':platform.python_version(),'platform':platform.system(),'core_dependencies':'standard library only','live_api_tested':bool(live_summary()),'api_spend_by_assistant_usd':float(live_summary()['estimated_model_cost_usd']) if live_summary() else 0,'note':'See outputs/live_evaluation.json for the recorded live smoke test; not an independent benchmark.' if live_summary() else 'Live validation has not been recorded.'},indent=2),encoding='utf-8')
     rows=plan_rows(issues)
     with (out/'integration_plan.csv').open('w',newline='',encoding='utf-8') as f:
         fields=['id','stage','due_day','due_date','owner','action','dependencies','stakeholders','evidence'];w=csv.DictWriter(f,fieldnames=fields);w.writeheader()
@@ -66,7 +70,7 @@ def make_pdf(out,issues,evaluation):
         p('Benefits depend on scope and timing','HeadX'),p('The synthetic procurement workbook supports INR 96 lakh annual gross potential, compared with management\'s unsubstantiated INR 240 lakh expectation. On the scoped INR 1,200 lakh spend base, 8% savings beginning in month 4 yield INR 72 lakh in year one. After INR 30 lakh setup and INR 12 lakh oversight, net benefit is <b>INR 30 lakh</b>. A month-7 start yields <b>INR 6 lakh</b>; no first-year savings yields <b>INR -42 lakh</b>. [D02:S2; D11:S1-S3]'),
         p('This is a standalone procurement illustration, excluding the separate INR 20 lakh workforce programme. It is not a total deal valuation or realised benefit.','SmallX'),
         p('AI supports review; it does not approve decisions','HeadX'),p(f'The prototype searches {len(load_chunks())} sections in 15 synthetic documents, optionally drafts source-linked answers using an API, and maintains 21 authored reference findings across eight workstreams. Citations and exact quotes are checked; semantic support requires human review. The issue register is not represented as an automatic AI discovery.'),
-        p(f'Validation: 39 local unit/handler tests passed. On a small authored development set, all expected passages appeared in the top six for {evaluation["all_evidence_cases"]}/16 questions; macro recall@6 was {evaluation["macro_recall_at_6"]:.2%}. This is retrieval performance, not legal or answer accuracy. Live model evaluation remains pending API access.','SmallX'),
+        p(f'Validation: 39 local unit/handler tests passed. On a small authored development set, all expected passages appeared in the top six for {evaluation["all_evidence_cases"]}/16 questions; macro recall@6 was {evaluation["macro_recall_at_6"]:.2%}. This is retrieval performance, not legal or answer accuracy. {('Six live API smoke tests are recorded; see docs/LIVE_VALIDATION.md. Independent human review remains outstanding.' if live_summary() else 'Live model evaluation remains pending API access.')}','SmallX'),
         p('Steering committee ask','HeadX'),p('Assign accountable owners to the critical issues; approve continuity-first sequencing; commission missing specialist assessments; and require evidence before resolving issues or claiming integration benefits.')]
     doc=SimpleDocTemplate(str(out/'Acquisition_Decision_Memo.pdf'),pagesize=A4,rightMargin=42,leftMargin=42,topMargin=42,bottomMargin=52,title='Project Meridian - Acquisition Decision Memo',author='Sunny Manchanda')
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
@@ -122,7 +126,7 @@ python evaluate.py
 - **39 unit/handler tests passed** in the recorded local run. [Test log](outputs/validation.txt).
 - **{e['all_evidence_cases']}/16 retrieval questions** returned every expected section in the top six; macro recall@6 **{e['macro_recall_at_6']:.2%}**. [Full results, including the miss](outputs/retrieval_evaluation.json).
 - This is a small authored development set, not an independent benchmark. Recall is not answer accuracy.
-- **Live OpenAI generation has not yet been validated in this environment.** Managed network access was unavailable and no API key was supplied to the assistant. Mocked transport tests are not live model tests. Four abstention questions are included for live review.
+{('- **Six live API smoke tests completed on 11 December 2026**, with citation/quote checks and assistant review. Total recorded model cost: **USD 0.014967**. This is not an independent accuracy benchmark or human domain sign-off. [Live results and limitations](docs/LIVE_VALIDATION.md).' if live_summary() else '- **Live OpenAI generation has not yet been validated.** Mocked transport tests are not live model tests. Four abstention questions are included for live review.')}
 - Source and quotation checks do not establish semantic correctness. The human reviewer must evaluate completeness, contradictions and legal applicability.
 - The 21 reference issues were authored with the corpus; they are not claimed as automatically discovered by AI.
 - The local app is a prototype, not a production data room, legal opinion or transaction approval system. The API budget covers this installation under documented prices, not your entire account.
