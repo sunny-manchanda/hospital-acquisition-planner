@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.runtime/
+.env
+.env.*
+.venv/
+venv/
+*.log
+outputs/screenshots/
